@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XV Años Sofía - Invitación Oficial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Paleta de Colores Segura */
+            --rosa-pastel: #ffe4e9;
+            --rosa-oscuro: #d48ba3;
+            --dorado: #c5a059; /* Dorado elegante */
+            --dorado-brillo: #e6c885;
+            --blanco: #ffffff;
+            --texto: #444444;
+            --fuente-titulo: 'Great Vibes', cursive;
+            --fuente-subtitulo: 'Cinzel', serif;
+            --fuente-cuerpo: 'Lato', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--fuente-cuerpo);
+            background-color: #f7f7f7;
+            overflow-x: hidden;
+        }
+
+        /* --- 1. CORTINAS TIPO PALACIO (NO MODIFICAR ESTILO) --- */
+        #cortina-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: 9999;
+            display: flex;
+            pointer-events: auto;
+        }
+
+        .panel {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to bottom, #d48ba3, #eda8c0);
+            position: relative;
+            transition: transform 1.5s cubic-bezier(0.6, 0.05, 0.28, 0.9);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.1);
+        }
+
+        .panel::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 5px;
+            background: linear-gradient(to bottom, var(--dorado), var(--dorado-brillo), var(--dorado));
+        }
+        .panel-izq { transform-origin: left; }
+        .panel-izq::after { right: 0; }
+        .panel-der { transform-origin: right; }
+        .panel-der::after { left: 0; }
+
+        .contenido-cortina {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10000;
+            width: 80%;
+            transition: opacity 0.5s;
+        }
+
+        .sello-xv {
+            width: 120px; height: 120px; background: white; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; margin: 0 auto 20px auto;
+            border: 2px solid var(--dorado); box-shadow: 0 0 20px rgba(197, 160, 89, 0.5);
+            font-family: var(--fuente-subtitulo); font-size: 2.5rem; color: var(--dorado);
+        }
+
+        /* ✅ CORRECCIÓN PARA FUNCIONAMIENTO EN MÓVILES */
+        .btn-abrir {
+            background: transparent; border: 2px solid white; color: white;
+            padding: 15px 40px; font-size: 1.2rem; font-family: var(--fuente-subtitulo);
+            cursor: pointer; border-radius: 5px; transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 2px;
+            
+            /* Correcciones clave para compatibilidad táctil */
+            position: relative; 
+            z-index: 10001; /* Asegura que esté por encima de cualquier otro elemento */
+            -webkit-tap-highlight-color: transparent; /* Mejora la respuesta táctil en iOS/Android */
+        }
+        .btn-abrir:hover { background: white; color: var(--rosa-oscuro); box-shadow: 0 0 15px white; }
+
+        .abierto .panel-izq { transform: translateX(-100%); }
+        .abierto .panel-der { transform: translateX(100%); }
+        .abierto .contenido-cortina { opacity: 0; pointer-events: none; }
+        .ocultar-overlay { pointer-events: none; }
+
+
+        /* --- 2. INVITACIÓN REAL (NO MODIFICAR ESTILO) --- */
+        .contenedor-principal {
+            max-width: 700px; margin: 20px auto; background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15); opacity: 0;
+            transform: translateY(30px); transition: opacity 1s 0.5s, transform 1s 0.5s;
+            position: relative; overflow: hidden; border-radius: 8px;
+        }
+        .visible { opacity: 1; transform: translateY(0); }
+
+        header {
+            background-color: #fff0f5;
+            background-image: linear-gradient(135deg, #ffffff 25%, transparent 25%), 
+                              linear-gradient(225deg, #ffffff 25%, transparent 25%), 
+                              linear-gradient(45deg, #ffffff 25%, transparent 25%), 
+                              linear-gradient(315deg, #ffffff 25%, transparent 25%);
+            background-position: 10px 0, 10px 0, 0 0, 0 0;
+            background-size: 20px 20px;
+            background-repeat: repeat;
+            padding: 60px 20px; text-align: center;
+            border-bottom: 4px double var(--dorado); position: relative;
+        }
+
+        .foto-circulo {
+            width: 150px; height: 150px; background: #eee; border-radius: 50%;
+            margin: 0 auto 20px; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex; align-items: center; justify-content: center;
+            color: #aaa; font-size: 3rem; background-size: cover; background-position: center;
+        }
+
+        h1 { font-family: var(--fuente-titulo); font-size: 5rem; color: var(--rosa-oscuro); margin: 10px 0; text-shadow: 1px 1px 0px rgba(0,0,0,0.1); line-height: 0.8; }
+        .fecha-header { font-family: var(--fuente-subtitulo); color: var(--dorado); letter-spacing: 4px; font-weight: bold; margin-top: 10px; border-top: 1px solid var(--dorado); border-bottom: 1px solid var(--dorado); display: inline-block; padding: 5px 20px; }
+        .padres-section { padding: 30px; text-align: center; background: white; }
+        .nombres-padres { font-family: var(--fuente-subtitulo); font-size: 0.9rem; color: #666; margin: 5px 0; text-transform: uppercase; }
+        .titulo-seccion-chico { font-family: var(--fuente-titulo); color: var(--dorado); font-size: 1.8rem; margin-bottom: 10px; }
+        .frase-box { background: var(--rosa-pastel); padding: 40px; text-align: center; font-style: italic; color: #555; position: relative; }
+        .frase-box::before { content: '"'; font-size: 4rem; position: absolute; top: -10px; left: 20px; color: white; opacity: 0.5; font-family: serif; }
+        .timer-container { display: flex; justify-content: center; gap: 15px; padding: 30px; background: white; }
+        .timer-box { text-align: center; min-width: 60px; }
+        .timer-num { font-size: 2rem; font-family: var(--fuente-subtitulo); color: var(--rosa-oscuro); font-weight: bold; }
+        .timer-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+        .timeline { padding: 40px 20px; background: #fff; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 50%; top: 40px; bottom: 40px; width: 1px; background: var(--dorado); opacity: 0.3; }
+        .evento-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; position: relative; }
+        .evento-hora { width: 40%; text-align: right; font-weight: bold; color: var(--dorado); font-family: var(--fuente-subtitulo); padding-right: 20px; }
+        .evento-icono { width: 40px; height: 40px; background: var(--rosa-oscuro); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; border: 3px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.1); position: absolute; left: 50%; transform: translateX(-50%); }
+        .evento-info { width: 40%; padding-left: 20px; text-align: left; }
+        .evento-info h3 { margin: 0; font-size: 1.1rem; color: #333; }
+        .evento-info p { margin: 5px 0 0; font-size: 0.9rem; color: #777; }
+        .detalles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--dorado); border-top: 2px solid var(--dorado); border-bottom: 2px solid var(--dorado); }
+        .detalle-item { background: white; padding: 30px 10px; text-align: center; }
+        .icono-grande { font-size: 2rem; color: var(--dorado); margin-bottom: 10px; }
+        .regalo-section { background: #fafafa; padding: 40px 20px; text-align: center; border: 1px dashed #ccc; margin: 20px; border-radius: 10px; }
+        .rsvp-footer { background: #333; color: white; text-align: center; padding: 40px 20px; }
+
+        /* REGLAS DE ADAPTACIÓN A MÓVIL (PANTALLAS DE 600px o menos) */
+        @media (max-width: 600px) { 
+            .contenedor-principal { 
+                margin: 0; 
+                box-shadow: none; 
+                border-radius: 0;
+            } 
+            h1 { 
+                font-size: 4rem; 
+            } 
+            .timer-container { 
+                padding: 20px 10px; 
+                gap: 10px; 
+            } 
+            .timer-box { 
+                min-width: 50px; 
+            } 
+            .timer-num { 
+                font-size: 1.8rem;
+            } 
+            .timeline::before { 
+                left: 20px; 
+            } 
+            .evento-row { 
+                flex-direction: column; 
+                align-items: flex-start; 
+                position: relative; 
+                padding-left: 60px; 
+                text-align: left; 
+            } 
+            .evento-hora { 
+                width: 100%; 
+                text-align: left; 
+                padding: 0; 
+                margin-bottom: 5px; 
+            } 
+            .evento-icono { 
+                left: 20px; 
+                top: 0; 
+                transform: none; 
+            } 
+            .evento-info { 
+                width: 100%; 
+                padding: 0; 
+            }
+            .detalles-grid { 
+                grid-template-columns: 1fr; 
+            } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cortina-overlay">
+        <div class="panel panel-izq"></div>
+        <div class="panel panel-der"></div>
+        <div class="contenido-cortina">
+            <div class="sello-xv">XV</div>
+            <h2 style="color: white; font-family: 'Great Vibes'; font-size: 3rem; margin: 0 0 20px;">Sofía</h2>
+            <button class="btn-abrir" onclick="abrirInvitacion()">Ver Invitación</button>
+        </div>
+    </div>
+
+    <div class="contenedor-principal" id="invitacion">
+        
+        <header>
+            <div class="foto-circulo" style="background-image: url('');">
+                <i class="fas fa-camera"></i> </div>
+            <div class="fecha-header">17 . FEB . 2026</div>
+            <h1>Sofía</h1>
+            <p style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Mis Quince Años</p>
+        </header>
+
+        <section class="padres-section">
+            <div class="titulo-seccion-chico">Con la bendición de Dios</div>
+            
+            <p style="margin-bottom:5px; font-weight:bold; color:var(--dorado)">MIS PADRES</p>
+            <p class="nombres-padres">Roberto Gómez & Luisa Ruiz</p>
+            
+            <br>
+            
+            <p style="margin-bottom:5px; font-weight:bold; color:var(--dorado)">MIS PADRINOS</p>
+            <p class="nombres-padres">Iker Carrillo & Sophia Méndez</p>
+        </section>
+
+        <div class="frase-box">
+            "Hoy empieza una nueva etapa, un camino lleno de sueños por cumplir. Gracias por ser parte de mi historia."
+        </div>
+
+        <div class="timer-container">
+            <div class="timer-box"><div class="timer-num" id="d">00</div><div class="timer-label">Días</div></div>
+            <div class="timer-box"><div class="timer-num" id="h">00</div><div class="timer-label">Hrs</div></div>
+            <div class="timer-box"><div class="timer-num" id="m">00</div><div class="timer-label">Min</div></div>
+            <div class="timer-box"><div class="timer-num" id="s">00</div><div class="timer-label">Seg</div></div>
+        </div>
+
+        <section class="timeline">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="font-family: var(--fuente-subtitulo); color: var(--rosa-oscuro);">Itinerario</h2>
+                <i class="fas fa-heart" style="color: var(--dorado);"></i>
+            </div>
+
+            <div class="evento-row">
+                <div class="evento-hora">4:30 PM</div>
+                <div class="evento-icono"><i class="fas fa-church"></i></div>
+                <div class="evento-info">
+                    <h3>Ceremonia Religiosa</h3>
+                    <p>Parroquia San José</p>
+                </div>
+            </div>
+
+            <div class="evento-row">
+                <div class="evento-hora">7:00 PM</div>
+                <div class="evento-icono"><i class="fas fa-glass-cheers"></i></div>
+                <div class="evento-info">
+                    <h3>Recepción y Cena</h3>
+                    <p>Salón Eventos Reales</p>
+                </div>
+            </div>
+
+            <div class="evento-row">
+                <div class="evento-hora">9:30 PM</div>
+                <div class="evento-icono"><i class="fas fa-music"></i></div>
+                <div class="evento-info">
+                    <h3>Vals y Brindis</h3>
+                    <p>Momento especial</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="detalles-grid">
+            <div class="detalle-item">
+                <i class="fas fa-tshirt icono-grande"></i>
+                <h3 style="font-family: var(--fuente-subtitulo);">Vestimenta</h3>
+                <p style="font-size: 0.9rem; color: #555;">Formal / Etiqueta</p>
+                <p style="font-size: 0.8rem; color: #999;">Evitar color Rosa y Blanco</p>
+            </div>
+            <div class="detalle-item">
+                <i class="fas fa-ticket-alt icono-grande"></i>
+                <h3 style="font-family: var(--fuente-subtitulo);">Pase Personal</h3>
+                <p style="font-size: 0.9rem; color: #555;">Reservado 1 Lugar</p>
+                <p style="font-size: 0.8rem; color: #999;">Favor de no llevar niños</p>
+            </div>
+        </section>
+
+        <section class="regalo-section">
+            <i class="fas fa-envelope-open-text" style="font-size: 2rem; color: var(--rosa-oscuro);"></i>
+            <h3 style="margin: 10px 0;">Lluvia de Sobres</h3>
+            <p style="font-size: 0.9rem; color: #666;">
+                El mejor regalo es tu presencia, pero si deseas tener un detalle conmigo, puedes hacerlo en efectivo en el buzón de la entrada.
+            </p>
+        </section>
+
+        <footer class="rsvp-footer">
+            <h2 style="font-family: var(--fuente-subtitulo); margin: 0;">Confirmación</h2>
+            <p>Esperamos contar con tu valiosa presencia.</p>
+            <p style="font-size: 0.8rem; opacity: 0.7;">Límite: 10 de Febrero</p>
+            
+            <p style="font-size: 1rem; margin-top: 20px;">
+                Para confirmar, por favor llama o envía un mensaje al: <br>
+                <strong style="color: var(--dorado-brillo);">55 1234 5678</strong> </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Lógica de apertura (NO MODIFICAR)
+        function abrirInvitacion() {
+            const overlay = document.getElementById('cortina-overlay');
+            const invitacion = document.getElementById('invitacion');
+            
+            overlay.classList.add('abierto');
+            
+            setTimeout(() => {
+                overlay.classList.add('ocultar-overlay');
+                invitacion.classList.add('visible');
+            }, 800);
+        }
+
+        // ⚠️ MODIFICAR: Fecha y Hora del evento para el contador (7:00 PM, hora de la fiesta)
+        // CAMBIA ESTA LÍNEA A LA FECHA REAL DE SOFÍA.
+        const targetDate = new Date("Feb 17, 2026 19:00:00").getTime();
+        
+        const interval = setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            // Cuando el evento pasa o llega
+            if (diff < 0) {
+                clearInterval(interval);
+                document.getElementById('d').innerText = 0;
+                document.getElementById('h').innerText = 0;
+                document.getElementById('m').innerText = 0;
+                document.getElementById('s').innerText = 0;
+                document.querySelector(".timer-container").innerHTML = '<h3 style="font-family: \'Cinzel\', serif; color: var(--rosa-oscuro);">¡HOY ES EL GRAN DÍA!</h3>';
+                return;
+            }
+
+            // Cálculo y visualización del tiempo
+            document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById('s').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
